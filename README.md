@@ -41,7 +41,7 @@ The first build resolves the upstream github references into
 ## The bootstrap VM (`arch-pacstrap`)
 
 `arch-pacstrap` builds a bootable Arch rootfs from scratch via `pacstrap` inside
-the privileged `arch-pacstrap-builder` container. Its disposable R10 bed is
+the privileged `arch-pacstrap-builder` container. Its disposable C11 bed is
 `check-arch-pacstrap-vm`:
 
 ```bash
