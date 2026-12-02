@@ -15,7 +15,7 @@ standalone candy repo, pinned to an explicit CalVer tag.
 | Kind | Entries |
 |---|---|
 | Base / builder | `arch` (base), `arch-builder` (pixi/npm/cargo/yay multi-stage builder), `cuda-arch-builder` (CUDA-enabled builder) |
-| Images | `arch-coder` (kitchen-sink dev box), `charly-arch` (charly toolchain + MCP gateway), `arch-test`, `vscode-test` |
+| Images | `charly-arch` (charly toolchain + MCP gateway), `arch-test`, `vscode-test` |
 | Bootstrap pair | `arch-pacstrap-builder` (privileged), `arch-pacstrap` (`from: builder:pacstrap`) |
 | VMs | `arch` (cloud-image, `source.kind: cloud_image`), `arch-pacstrap` (bootstrap, `source.kind: bootstrap`) |
 | Local candies | `arch-pac-test`, `arch-aur-test` (under `candy/`) |
@@ -25,13 +25,13 @@ standalone candy repo, pinned to an explicit CalVer tag.
 
 ```bash
 # Inside the submodule (the build verb defaults to charly.yml):
-charly box build arch-coder
+charly box build charly-arch
 
 # From the parent opencharly repo:
-charly -C box/arch box build arch-coder
+charly -C box/arch box build charly-arch
 
 # Standalone, against the published repo:
-charly --repo opencharly/distro-arch box build arch-coder
+charly --repo opencharly/distro-arch box build charly-arch
 ```
 
 The first build resolves the upstream github references into
@@ -63,7 +63,7 @@ config schema is newer than the binary supports).
 - `charly.yml` — the root manifest: the `discover:` tree, the inline VM and
   check-bed entities, and the two `skill:` routing nodes this repo's test candies
   own (`name`/`family`/`owner`, no body — and no `triggers` on these).
-- `candy/arch-skills/charly.yml` — the `arch-skills` bundle candy: the five
+- `candy/arch-skills/charly.yml` — the `arch-skills` bundle candy: the four
   `skill:` nodes an IMAGE may not own (opencharly/sdk#434), composed into every
   image that carries one of those skills.
 - `<owning candy>/.agents/skills/<name>/SKILL.md` — the seven skill bodies; the
@@ -77,7 +77,7 @@ config schema is newer than the binary supports).
 
 - Owning skills: `/charly-distros:arch`, `/charly-distros:arch-builder`,
   `/charly-distros:arch-test`, `/charly-distros:arch-pac-test`,
-  `/charly-distros:arch-aur-test`, `/charly-coder:arch-coder`,
+  `/charly-distros:arch-aur-test`,
   `/charly-coder:charly-arch`
 - Bootstrap VM: `/charly-vm:arch-cloud-vm`
 - Consumers: `/charly-distros:cachyos`, `/charly-distros:omarchy` (both import

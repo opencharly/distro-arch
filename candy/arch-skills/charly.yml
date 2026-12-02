@@ -16,7 +16,7 @@ arch-skills:
     candy:
         description: |
             Skill-prose bundle for the Arch image family: owns the `arch`, `arch-builder`,
-            `arch-coder`, `arch-test` and `charly-arch` `skill:` entities (sibling nodes in this
+            `arch-test` and `charly-arch` `skill:` entities (sibling nodes in this
             file) and carries their bodies under .agents/skills/<name>/SKILL.md.
             It exists because a `skill:` node's owner must be a candy, not an image — an image has
             no source directory, so an image-owned node's prose is unreadable and the skill is
@@ -35,7 +35,7 @@ arch-skills:
                   set -eu
                   H="$(awk -F: '$3 == 1000 { print $6 }' /etc/passwd)"
                   test -n "$H"
-                  for s in arch arch-builder arch-coder arch-test charly-arch; do
+                  for s in arch arch-builder arch-test charly-arch; do
                       test -s "$H/.agents/skills/$s/SKILL.md"
                   done
 arch-builder-skill:
@@ -63,19 +63,6 @@ arch-skill:
         description: |-
             Base Arch Linux image. Root of the box hierarchy for all pac-based boxes.
             MUST be invoked before building, deploying, configuring, or troubleshooting the arch box.
-arch-coder-skill:
-    skill:
-        name: arch-coder
-        family: coder
-        owner: arch-skills
-        description: |-
-            Kitchen-sink development box on Arch Linux: coding + AI-coding CLIs +
-            DevOps tooling in one container. Arch base, 26 direct candies mirroring
-            fedora-coder's stack but with pac:-section packages (plus AUR for a few
-            unique cases). Runs as uid 1000 (`user`) with passwordless sudo.
-            Use when working with the arch-coder box — or when comparing
-            cross-distro parity across the four coder-family boxes (fedora,
-            debian, ubuntu, arch).
 charly-arch-skill:
     skill:
         name: charly-arch
