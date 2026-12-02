@@ -2,7 +2,7 @@
 #  opencharly repo (2026-05). Mounted as a git submodule at box/arch.
 #
 #  SINGLE-FILE config: every entity (the arch + arch-builder + cuda-arch-builder
-#  base/builder stack, the arch-coder/charly-arch/arch-test images,
+#  base/builder stack, the charly-arch/arch-test images,
 #  the arch-pacstrap-builder + arch-pacstrap bootstrap pair, the arch +
 #  arch-pacstrap VMs, and the disposable check beds) is inlined here or discovered
 #  under box/. This repo VENDORS NOTHING — every candy layer is an
@@ -13,9 +13,9 @@
 #  inversion), so NO namespace import is needed — every image's base is a bare
 #  local `arch`, every multi-stage builder a bare local `arch-builder`.
 #
-#  Directly buildable: `charly box build arch-coder` (the build verb defaults to
+#  Directly buildable: `charly box build charly-arch` (the build verb defaults to
 #  this charly.yml). From the parent repo: `charly -C box/arch box build
-#  arch-coder`, or anywhere: `charly --repo opencharly/distro-arch box build arch-coder`.
+#  charly-arch`, or anywhere: `charly --repo opencharly/distro-arch box build charly-arch`.
 # Canonical repo identity. Optional now that the main↔arch cycle dissolved (main
 # imports this repo; this repo imports nothing back), but kept for self-import
 # recognition when commands run from inside the submodule.
@@ -514,7 +514,7 @@ check-arch-vm:
             # full ghcr ref is checked as-is and breaks when that tag is pruned /
             # ghcr publishing is paused (manifest unknown). The short-ref routes
             # through cfg.ResolveImage → newest local arch-builder, and builds it
-            # on-demand if absent (same path arch-coder's builder: map uses).
+            # on-demand if absent (the same path an image's builder: map uses).
             builder_image: arch-builder
         plan:
             - check: command=id

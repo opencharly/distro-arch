@@ -13,9 +13,9 @@ Canonical files:
   candies own (`arch-pac-test`, `arch-aur-test`), each carrying
   `name`/`family`/`owner` and no body — and no `triggers` either (measured; the
   corpus's generated `DISPATCHER.md` carries no row for them, consistently).
-- `candy/arch-skills/charly.yml` — the `arch-skills` bundle candy PLUS the five
+- `candy/arch-skills/charly.yml` — the `arch-skills` bundle candy PLUS the four
   `skill:` routing nodes whose only other owner was an image (`arch`,
-  `arch-builder`, `arch-test`, `arch-coder`, `charly-arch`), each with
+  `arch-builder`, `arch-test`, `charly-arch`), each with
   `owner: arch-skills`. A skill's `owner:` must be a CANDY: an image is a
   `candy:` node carrying `base:`/`from:`, so it has no source directory, its
   skill's prose can never be read and the node never reaches the
@@ -39,8 +39,7 @@ Canonical files:
 - `/charly-distros:arch-builder` — the pixi/npm/cargo/yay builder.
 - `/charly-distros:arch-test`, `/charly-distros:arch-pac-test`,
   `/charly-distros:arch-aur-test` — the test boxes and their pac/aur candies.
-- `/charly-coder:arch-coder`, `/charly-coder:charly-arch` — the dev and charly
-  toolchain images.
+- `/charly-coder:charly-arch` — the charly toolchain image.
 - `/charly-vm:arch-cloud-vm` — the cloud-image VM.
 - `/charly-image:image` + `/charly-image:layer` — composition and candy
   authoring (`charly.yml` schema, `plan:` step verbs, service declarations).
