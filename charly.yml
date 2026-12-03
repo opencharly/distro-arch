@@ -762,12 +762,12 @@ check-arch-vm:
               dns:
                 dns: archlinux.org
                 resolvable: true
-            - check: addr=127.0.0.1:2224
+            - check: addr=127.0.0.1:${HOST_PORT:22}
               id: addr-ssh-reachable
               timeout: "5s"
               context: [runtime]
               addr:
-                addr: "127.0.0.1:2224"
+                addr: "127.0.0.1:${HOST_PORT:22}"
                 reachable: true
             - check: the matching verb smoke-test resolves the arch literal
               id: matching-smoke
@@ -887,7 +887,6 @@ arch-pacstrap:
             mode: user
         ssh:
             user: arch
-            port_auto: true
             key_source: generate
         cloud_init:
             users:
@@ -933,7 +932,6 @@ arch:
         network:
             mode: user
         ssh:
-            port: 2224
             key_source: generate
         cloud_init:
             timezone: UTC

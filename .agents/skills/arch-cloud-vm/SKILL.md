@@ -31,8 +31,8 @@ This skill is the **decision log** for every non-obvious choice in the entry —
 | Disk size | `40G` | Headroom for spice-vdagent (GTK3 + X11 ~1 GB installed) + layer overlays |
 | RAM | `8G` | Avoid cloud-init stall during spice-vdagent install (Finding C) |
 | CPUs | `4` | Parallel xz decompression + `pacman-key --populate` benefit from SMP |
-| Network mode | `user` | QEMU user-mode with port forwards |
-| SSH port | `2224` | Non-default to coexist with other dev VMs on 2222 |
+| Network mode | `user` | QEMU user-mode networking |
+| SSH host port | the `ssh` publication | The deployment publishes the guest's `ssh` endpoint on a host port derived from its identity within `port_range` (D-PUB-3), so concurrent VMs never collide; `charly status` shows the resolved `endpoint → address:port` |
 | SSH key source | `generate` | Stable `~/.local/share/charly/vm/charly-arch/id_ed25519` across rebuilds |
 | Video model | `virtio-gpu` | Modern default for Linux guests (Finding B, secondary) |
 | SPICE listener | `type: socket` (UNIX, auto-path) | Enables zero-config remote GUI via `qemu+ssh://` (see "Connecting from a remote workstation" below). virt-manager and `remote-viewer` auto-forward UNIX sockets through libvirt RPC fd-passing; TCP-loopback listeners are never auto-tunneled. No TCP port bound. |
@@ -97,7 +97,6 @@ arch:
     network:
       mode: user
     ssh:
-      port: 2224
       key_source: generate
     cloud_init:
       timezone: UTC
@@ -313,7 +312,7 @@ users:
       - ssh-ed25519 AAAA…                 # generated pubkey from ~/.local/share/charly/vm/charly-arch/id_ed25519.pub
 ```
 
-cloud-init appends the pubkey to `/home/arch/.ssh/authorized_keys` without calling `useradd`, rewriting sudoers, or changing the shell. `spec.ssh.user` defaults to `arch`, so `charly vm ssh arch` connects as `arch@127.0.0.1:2224`. Full parity with the container-side `base_user:` + `user_policy: adopt` pattern (`/charly-image:image` "user_policy").
+cloud-init appends the pubkey to `/home/arch/.ssh/authorized_keys` without calling `useradd`, rewriting sudoers, or changing the shell. `spec.ssh.user` defaults to `arch`, so `charly vm ssh arch` connects as `arch` at `127.0.0.1` on the host port of the deployment's `ssh` publication. Full parity with the container-side `base_user:` + `user_policy: adopt` pattern (`/charly-image:image` "user_policy").
 
 ## Verification recipes
 
@@ -344,8 +343,7 @@ Pass: `<model type='virtio'>` inside `<video>`, and — for `firmware: bios` —
 
 ### No simpledrm race
 ```bash
-ssh -i ~/.local/share/charly/vm/charly-arch/id_ed25519 -p 2224 arch@127.0.0.1 \
-  'sudo dmesg | grep -iE "simpledrm|virtio_gpu|drm"' | head -10
+charly vm ssh arch -- 'sudo dmesg | grep -iE "simpledrm|virtio_gpu|drm"' | head -10
 ```
 Pass: `virtio_gpu` as primary, NO `simpledrm` lines, NO `fbcon: Deferring console take-over`.
 
@@ -353,8 +351,7 @@ Pass: `virtio_gpu` as primary, NO `simpledrm` lines, NO `fbcon: Deferring consol
 ```bash
 START=$(date +%s)
 for i in $(seq 1 20); do
-  ssh -i ~/.local/share/charly/vm/charly-arch/id_ed25519 -p 2224 -o ConnectTimeout=3 -o BatchMode=yes \
-      arch@127.0.0.1 'echo UP' 2>&1 | grep -q UP && break
+  charly vm ssh arch -- 'echo UP' 2>&1 | grep -q UP && break
   sleep 5
 done
 echo "SSH-UP-AT: $(( $(date +%s) - START )) s"
