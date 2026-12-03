@@ -499,8 +499,9 @@ check-arch-vm:
             # plan, so its deploy plugin has to ride in the candy closure or the
             # deploy is refused before any plan runs ("the \"vm\" deploy substrate
             # is not available in this project" — opencharly/distro-arch#70). Same
-            # host-side-plugin channel as plugin-spice just above.
-            - '@github.com/opencharly/plugin-deploy-vm/candy/plugin-deploy-vm:v2026.314.0712'
+            # host-side-plugin channel as plugin-spice just above. It reaches the
+            # guest on the host port of the VM's recorded `ssh` publication (D-PUB-3).
+            - '@github.com/opencharly/plugin-deploy-vm/candy/plugin-deploy-vm:v2026.336.2345'
         install_opts:
             with_service: true
             allow_repo_changes: true # pacman-key + mirror tweaks
