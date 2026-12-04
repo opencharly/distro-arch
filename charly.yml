@@ -20,16 +20,8 @@
 # imports this repo; this repo imports nothing back), but kept for self-import
 # recognition when commands run from inside the submodule.
 repo: github.com/opencharly/distro-arch
-defaults:
-    platform:
-        - linux/amd64
-    tag: auto
-    registry: ghcr.io/opencharly
-    build:
-        - pac
-    merge:
-        auto: false
-        max_mb: 128
+default:
+    image_registry: ghcr.io/opencharly
 # No namespace import: the arch base/builder stack is local to this submodule;
 # every candy layer resolves via its own `@github` ref into the main repo.
 import: []

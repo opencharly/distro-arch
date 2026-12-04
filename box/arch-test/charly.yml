@@ -1,6 +1,11 @@
 arch-test:
     candy:
         base: arch
+        platform:
+            - linux/amd64
+        merge:
+            auto: false
+            max_mb: 128
         build:
             - pac
         # Explicit builder map: arch-test composes an AUR candy (arch-aur-test, which

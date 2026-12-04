@@ -1,6 +1,11 @@
 check-tmux-box:
     candy:
         base: arch
+        platform:
+            - linux/amd64
+        merge:
+            auto: false
+            max_mb: 128
         description: >-
             Disposable support image for the typed terminal:tmux R10 bed. It intentionally contains tmux and OpenSSH but no Charly package: deployment and SSH transports must probe the venue and replicate the active worktree binary through EnsureCharlyInDeployVenue before starting the gRPC stdio endpoint. This proves direct and recursively nested routes can control an accessible box without requiring Charly to be preinstalled. It is deliberately a test image, not a product image.
         candy:

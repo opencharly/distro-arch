@@ -9,6 +9,11 @@ arch:
         # upstream drift, cache-stable downstream. Bump to a newer `base-*` tag
         # when refreshing the Arch base; quay's `base-*` tags are immutable.
         base: quay.io/archlinux/archlinux:base-20260719.0.558306
+        platform:
+            - linux/amd64
+        merge:
+            auto: false
+            max_mb: 128
         build:
             - pac
         builder:
