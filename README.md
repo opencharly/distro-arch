@@ -70,7 +70,7 @@ config schema is newer than the binary supports).
   prose lives beside the owning candy, the routing in that candy's `charly.yml`.
 - `box/<name>/charly.yml` — one manifest per image / builder / test box.
 - `candy/<name>/charly.yml` — the arch-local test candies and the skill bundle.
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — this user overview.
 
 ## Related
