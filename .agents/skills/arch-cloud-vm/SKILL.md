@@ -53,6 +53,16 @@ charly update arch       # fresh-rebuild re-verification (R10)
 # paste BOTH outputs into the conversation
 ```
 
+### The bed reaches the guest through the VM's `ssh` publication
+
+The guest's host ssh port is the deployment's derived `ssh` publication, not an authored port.
+The bed's `addr-ssh-reachable` probe therefore dials `127.0.0.1:${HOST_PORT:22}`, and the
+`plugin-deploy-vm` pin in its `add_candy` must be a release that reads the recorded publication
+(`v2026.336.2345` or later). An older deploy plugin probes a fixed `127.0.0.1:2222`, logs
+`VM "arch" not reachable on 127.0.0.1:2222 — auto-booting`, boots a VM of its own, and the bed
+passes without exercising the publication. A bed log with that line is not proof; `grep -c
+'not reachable on 127.0.0.1:2222'` over the run's logs must be `0`.
+
 No other VM in this repo is disposable by default. To make another one rebuildable unattended, add `disposable: true` to the deploy that deploys it (the flag is always explicit; never derived).
 
 ## Full VmSpec (from box/arch/charly.yml)
