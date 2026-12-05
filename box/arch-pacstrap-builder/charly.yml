@@ -1,6 +1,11 @@
 arch-pacstrap-builder:
     candy:
         base: arch
+        platform:
+            - linux/amd64
+        merge:
+            auto: false
+            max_mb: 128
         build:
             - pac
         distro:
