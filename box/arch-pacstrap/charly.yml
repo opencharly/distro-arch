@@ -5,6 +5,11 @@ arch-pacstrap:
         # arch-pacstrap-builder image above (defined in this repo), so it stays
         # a bare local name — no `charly.` qualifier.
         from: builder:pacstrap
+        platform:
+            - linux/amd64
+        merge:
+            auto: false
+            max_mb: 128
         bootstrap_builder_image: arch-pacstrap-builder
         build:
             - pac
