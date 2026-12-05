@@ -797,14 +797,10 @@ check-arch-vm:
                 disposable: true
                 lifecycle: dev
                 add_candy:
-                    # v2026.287.2155 scopes the candy's three image-shaped
-                    # build-artifact checks to `context: [build]` and adds the
-                    # deploy-venue assertion. Before it they are unscoped, so the
-                    # per-child `check live` runs them in THIS deploy venue, where
-                    # no /etc/profile.d drop-in exists — every `local:` / `vm`
-                    # venue composing the candy red-blocks (opencharly/layer-direnv#7,
-                    # filed from this bed).
-                    - '@github.com/opencharly/layer-direnv:v2026.314.0705'
+                    # The candy's direnv checks hold in a local venue as well as in
+                    # an image, so the per-child `check live` runs them in this deploy
+                    # venue.
+                    - '@github.com/opencharly/layer-direnv:v2026.339.1643'
                 plan:
                     # The install ledger is the `ledger:` section of the venue's
                     # per-host charly.yml (~/.config/charly/charly.yml), and a
