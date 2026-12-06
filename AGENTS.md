@@ -79,3 +79,30 @@ Canonical files:
 - The authoritative rulebook is the umbrella `AGENTS.md` in
   `opencharly/opencharly` and `charly/AGENTS.md` in the charly repo. Do not
   restate its rules here.
+
+## The core check box
+
+`check-arch-core` is this repository's one core check box. Every distro repository has
+exactly one, under the same name pattern (`check-arch-core`, `check-cachyos-core`,
+`check-debian-core`, `check-fedora-core`, `check-ubuntu-core`), and all five run the same
+checks: none of them writes a check of its own — each composes the shared `distro-core` candy
+(opencharly/layer-charly-check, `candy/distro-core`), and the checks are that candy's.
+
+Run it with:
+
+    charly check run check-arch-core
+
+It is the required C11 gate for every runtime change to this repository — a box, a candy, a VM,
+a builder, a package or a `default:` value. A change that touches only prose runs the
+documentation-only change class instead (`/charly-check:check`, "the R10 gate by change class").
+
+The box's VM is built from Arch's own cloud image, so a run first proves that the image boots.
+On that fresh disposable VM it then proves:
+
+1. charly is installed from the `charly-arch` package repository the composition declares, and `/usr/bin/charly` runs;
+2. the installed charly is the build under test (`charly version` equals the build's own);
+3. the charly package repository stays configured (the build replaced only the package);
+4. the welded command plugins work with no project (`charly doctor` prints its summary);
+5. a package from Arch's own repository installs and runs;
+6. the deployment answers on its derived publication, never on a fixed port;
+7. after the fresh `charly update` rebuild, checks 1-6 pass again.
