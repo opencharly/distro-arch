@@ -407,6 +407,42 @@ check-agent-pod:
                     ${CHARLY_BIN} cmd check-agent-pod 'test "$DISABLE_AUTOUPDATER" = 1 && test -x /usr/local/bin/claude && /usr/local/bin/claude --version | grep -q "Claude Code"'
                     echo CLAUDE-CODE-IMMUTABLE-INSTALL-OK
                     echo CLAUDE-CODE-TERMINAL-AGENT-OK
+# check-hive-session — the hive-session node recipe (HIVE.md).
+#
+# A hive session runs in a disposable deployment of the agent image, which already
+# carries the full charly toolchain (layer-charly), gh (layer-gh) and the agent CLIs
+# (layer-claude-code, layer-pi-agent). No second image and no copied candy stack: this
+# bed is the recipe, and its plan proves the three interfaces a session needs before it
+# claims work answer inside the running node.
+check-hive-session:
+    pod:
+        image: check-agent-box
+        disposable: true
+        lifecycle: dev
+        description: >-
+            Disposable live proof of the hive-session node recipe: one deployment of the
+            agent image — the full charly toolchain, gh and the agent CLIs — whose plan
+            proves the charly CLI, gh and the agent CLI answer inside the running node, so
+            a hive session can claim, coordinate and work from the box it runs in.
+        plan:
+            - check: the full charly toolchain answers in the node
+              id: charly-answers
+              exit_status: 0
+              context: [runtime]
+              command: charly version
+            - check: gh answers in the node
+              id: gh-answers
+              exit_status: 0
+              context: [runtime]
+              stdout:
+                - contains: gh version
+              command: gh --version
+            - check: the agent CLI answers in the node
+              id: agent-answers
+              exit_status: 0
+              context: [runtime]
+              command: claude --version
+
 # Harness-only credential projection for the live Claude Code check above. The
 # existing check sync-credential mechanism copies the host OAuth file into the
 # disposable pod; no credential enters a config, image layer, log, or wire payload.
