@@ -69,16 +69,6 @@ Canonical files:
 - New behaviour claims belong in a `plan:` as an observable `check:` step, and
   in the owning skill.
 
-## Landing
-
-- PR-only. Every change lands through a pull request; the org-required
-  `charly/pr-validator` validates the diff and body and arms native auto-merge
-  on PASS. Direct pushes to `main` are blocked.
-- History is `git log`: one squash commit per PR, whose message is the PR title and
-  body, at its CalVer tag.
-- The authoritative rulebook is the umbrella `AGENTS.md` in
-  `opencharly/opencharly` and `charly/AGENTS.md` in the charly repo. Do not
-  restate its rules here.
 
 ## The core check box
 
@@ -106,3 +96,14 @@ On that fresh disposable VM it then proves:
 5. a package from Arch's own repository installs and runs;
 6. the deployment answers on its derived publication, never on a fixed port;
 7. after the fresh `charly update` rebuild, checks 1-6 pass again.
+
+## Landing
+
+- PR-only. Every change lands through a pull request; the org-required
+  `charly/pr-validator` validates the diff and body and arms native auto-merge
+  on PASS. Direct pushes to `main` are blocked.
+- History is `git log`: one squash commit per PR, whose message is the PR title and
+  body, at its CalVer tag.
+- The authoritative rulebook is the umbrella `AGENTS.md` in
+  `opencharly/opencharly` and `charly/AGENTS.md` in the charly repo. Do not
+  restate its rules here.
