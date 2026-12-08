@@ -51,7 +51,7 @@ Canonical files:
   `validate / validate`, defined in `opencharly/.github`); this repo has **no
   per-repo candy gate** and ships only `.github/workflows/tag-on-merge.yml`.
 - The functional evidence is the disposable check beds under `charly.yml`
-  (`check-arch-vscode-pod`, `check-arch-vm`, `check-arch-pacstrap-vm`, …) and
+  (`check-arch-core`, `check-arch-vm`, `check-arch-pacstrap-vm`, …) and
   the `plan:` `check:` steps on every box and candy. A docs-only change runs no
   runtime bed — the documentation-only change class runs the non-runtime
   standards only.

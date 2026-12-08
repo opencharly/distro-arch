@@ -19,7 +19,7 @@ standalone candy repo, pinned to an explicit CalVer tag.
 | Bootstrap pair | `arch-pacstrap-builder` (privileged), `arch-pacstrap` (`from: builder:pacstrap`) |
 | VMs | `arch` (cloud-image, `source.kind: cloud_image`), `arch-pacstrap` (bootstrap, `source.kind: bootstrap`) |
 | Local candies | `arch-pac-test`, `arch-aur-test` (under `candy/`) |
-| Check beds | `check-arch-vscode-pod`, `check-tmux-pod`, `check-agent-pod`, `check-arch-pacstrap-vm`, `check-arch-vm` |
+| Check beds | `check-arch-core`, `check-tmux-pod`, `check-agent-pod`, `check-arch-pacstrap-vm`, `check-arch-vm` |
 
 ## Build
 
