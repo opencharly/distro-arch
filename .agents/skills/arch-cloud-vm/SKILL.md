@@ -86,7 +86,7 @@ arch:
                               # than a silent wrong default. The 13-id vocabulary covers the pacman family
                               # (arch/archarm/manjaro/endeavouros/cachyos/omarchy), the RPM family
                               # (fedora/rhel/centos/rocky/almalinux) and Debian-family (debian/ubuntu) — so
-                              # naming a near relative as a workaround is no longer needed for any of them.
+                              # a near relative is unnecessary as a workaround for any of them.
                               # openSUSE is still absent and has no near relative (zypper);
                               # adding it is one entry in that file.
                               # Note also that #DistroID and the embedded `distro:` BUILD vocabulary are
