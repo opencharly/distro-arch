@@ -33,7 +33,7 @@ Canonical files:
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — user overview only; never agent guidance.
 
-## Load these skills first (R0)
+## Load these skills first (C0)
 
 - `/charly-distros:arch` — the Arch base image; root of the pac hierarchy.
 - `/charly-distros:arch-builder` — the pixi/npm/cargo/yay builder.
@@ -83,7 +83,7 @@ Run it with:
     charly check run check-arch-core
 
 Run it for every runtime change to this repository. The change class selects the gate a given
-change owes (`/charly-check:check`, "the R10 gate by change class").
+change owes (`/charly-check:check`, "the C11 gate by change class").
 
 The box's VM is built from Arch's own cloud image, so a run first proves that the image boots.
 On that fresh disposable VM it then proves:
