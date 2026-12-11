@@ -407,7 +407,8 @@ check-agent-pod:
                     ${CHARLY_BIN} cmd check-agent-pod 'test "$DISABLE_AUTOUPDATER" = 1 && test -x /usr/local/bin/claude && /usr/local/bin/claude --version | grep -q "Claude Code"'
                     echo CLAUDE-CODE-IMMUTABLE-INSTALL-OK
                     echo CLAUDE-CODE-TERMINAL-AGENT-OK
-# check-hive-session — the hive-session node recipe (HIVE.md).
+# check-hive-session — the hive-session node recipe (the umbrella's HOP.md; starting a hive:
+# /charly-internals:delegation, references/hive.md).
 #
 # A hive session runs in a disposable deployment of the agent image, which already
 # carries the full charly toolchain (layer-charly), gh (layer-gh) and the agent CLIs
