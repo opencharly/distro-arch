@@ -35,6 +35,8 @@ check-tmux-pod:
         image: check-tmux-box
         disposable: true
         lifecycle: dev
+        publish:
+            port-2222: {port: auto}
         description: >-
             Disposable live proof of the generic typed terminal:tmux channel placed inside a pod through gRPC stdio. It verifies shorthand target resolution, launch/detach, structured resynchronization, literal input, an allowlisted key, streamed output, durable transcript evidence, real pane exit status, isolated socket naming, the typed-provider `charly tmux` compatibility facade, and verified normal cleanup through the same API used by local, SSH, nested, MCP, and TUI controllers (TMUX-ROUNDTRIP-OK). Host-side plan steps decode JSON transcript evidence with `node`, which must be installed on the bed-runner host (no `charly` verb filters transcript evidence).
         plan:
@@ -168,6 +170,8 @@ check-agent-pod:
         image: check-agent-box
         disposable: true
         lifecycle: dev
+        publish:
+            port-2222: {port: auto}
         description: >-
             Full R10 witness for the CUE-generated agent control plane and its generic target cross-product. It proves native Pi survives a two-process resume with no resident runner, exact delegation to the official Pi orchestrator rpc-stream CLI, the actual Pi-TUI client, baked agent/terminal OCI labels, deployment and nested tmux over gRPC, real gRPC over an auto-ported OpenSSH target, candybox-to-node federation, ordered durable transcripts, run-owned cleanup, and a credential-synced real Claude Code prompt through the same typed API. Host-side plan steps parse JSON session/run output and transcript evidence with `node`, which must be installed on the bed-runner host (in-pod `node` is shipped by the image's own candies).
         plan:
@@ -342,6 +346,9 @@ check-agent-pod:
                     echo DEPLOYMENT-GRPC-TMUX-OK
             - check: real OpenSSH carries gRPC and tmux while a Charly candybox federates through the same auto-ported node contract
               id: ssh-grpc-tmux-and-federation
+              # A host-orchestration step of the same shape as tmux-roundtrip, whose run time
+              # grows with host load, so it states its own bound too.
+              timeout: 900s
               exit_status: 0
               stdout:
                 - contains: SSH-GRPC-TMUX-FEDERATION-OK
