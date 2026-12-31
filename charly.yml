@@ -24,12 +24,8 @@ default:
     image_registry: ghcr.io/opencharly
 # No namespace import: the arch base/builder stack is local to this submodule;
 # every candy layer resolves via its own `@github` ref into the main repo.
-import: []
-discover:
-    - path: box
-      recursive: true
-    - path: candy
-      recursive: true
+import: {}
+discover: [box, candy]
 check-tmux-pod:
     pod:
         image: check-tmux-box
